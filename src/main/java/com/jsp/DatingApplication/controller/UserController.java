@@ -18,6 +18,9 @@ public class UserController {
 	@Autowired
 	UserService userService;
 	
+	@Autowired
+	UserRepository userRepo;	
+
 	@PostMapping("/users")
 	public ResponseEntity<?> saveUsers(@RequestBody User user){
 		return userService.saveUsers(user);
@@ -45,5 +48,8 @@ public class UserController {
 		return userService.searchByName(letters); 
 //		return null;
 	}
-	
+	@GetMapping("/all")
+	public ResponseEntity<?> getAllUser(){
+		return userRepo.findAll();
+	}
 }
